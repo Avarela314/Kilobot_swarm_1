@@ -14,6 +14,7 @@
 #include <QGridLayout>
 #include <QHBoxLayout>
 #include <QVBoxLayout>
+#include <QSpinBox>
 
 typedef struct {
     const char *name;
@@ -68,9 +69,11 @@ KiloWindow::KiloWindow(QWidget *parent): QWidget(parent), device(0), sending(fal
     vbox->addWidget(createDeviceSelect());
     vbox->addWidget(createFileInput());
     vbox->addWidget(createCommands());
+    vbox->addWidget(createUIDReader);
     vbox->addWidget(serial_button);
     vbox->addWidget(calib_button);
     vbox->addWidget(status);
+
 
     setLayout(vbox);
     setWindowTitle("Kilobots Toolkit");
@@ -201,6 +204,63 @@ QGroupBox *KiloWindow::createCommands() {
     box->setLayout(layout);
 
     return box;
+}
+
+QGroupBox *KiloWindow::createUIDReader() {
+    QGroupBox *group = new QGroupBox("UID Reader");
+    QGridLayout *layout = new QGridLayout;
+
+    // Select which UID bit to read
+    QLabel *bitLabel = new QLabel("Bit position:");
+    uidBitSelector = new QSpinBox;
+    uidBitSelector->setRange(0, 15);
+    uidBitSelector->setValue(0);
+
+    // Buttons
+    QPushButton *readButton = new QPushButton("Send READUID");
+    QPushButton *zeroButton = new QPushButton("Record 0");
+    QPushButton *oneButton = new QPushButton("Record 1");
+    QPushButton *nextButton = new QPushButton("Next Bit");
+    QPushButton *stopButton = new QPushButton("Stop Scan");
+
+    // UID display
+    uidBitsLabel = new QLabel;
+    uidValueLabel = new QLabel("UID: Incomplete");
+
+    // Arrange widgets
+    layout->addWidget(bitLabel, 0, 0);
+    layout->addWidget(uidBitSelector, 0, 1);
+    layout->addWidget(readButton, 0, 2);
+
+    layout->addWidget(zeroButton, 1, 0);
+    layout->addWidget(oneButton, 1, 1);
+    layout->addWidget(nextButton, 1, 2);
+
+    layout->addWidget(stopButton, 2, 0, 1, 3);
+
+    layout->addWidget(new QLabel("Bits (15 to 0):"), 3, 0);
+    layout->addWidget(uidBitsLabel, 3, 1, 1, 2);
+    layout->addWidget(uidValueLabel, 4, 0, 1, 3);
+
+    group->setLayout(layout);
+
+    // Connect buttons to functions
+    connect(readButton, SIGNAL(clicked()), this, SLOT(readUIDBit()));
+    connect(nextButton, SIGNAL(clicked()), this, SLOT(nextUIDBit()));
+    connect(stopButton, SIGNAL(clicked()), this, SLOT(stopUIDScan()));
+
+    QSignalMapper *mapper = new QSignalMapper(this);
+
+    mapper->setMapping(zeroButton, 0);
+    mapper->setMapping(oneButton, 1);
+
+    connect(zeroButton, SIGNAL(clicked()), mapper, SLOT(map()));
+    connect(oneButton, SIGNAL(clicked()), mapper, SLOT(map()));
+    connect(mapper, SIGNAL(mapped(int)), this, SLOT(recordUIDBit(int)));
+
+    updateUIDDisplay();
+
+    return group;
 }
 
 void KiloWindow::serialShow() {

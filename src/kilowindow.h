@@ -15,6 +15,9 @@ class QToolButton;
 class QStatusBar;
 class QPushButton;
 class QComboBox;
+class QSpinBox;
+class QLabel;
+
 
 class KiloWindow: public QWidget {
     Q_OBJECT
@@ -46,6 +49,18 @@ private:
     QList<QPushButton*> toggle_buttons;
     void updateStatus();
 
+    //uid reader controls
+    QSpinBox *uidBitSelector;
+    QLabel *uidBitLabel;
+    QLabel *uidValueLabel;
+
+    //stores uid bits mesaured
+    uint16_t uidValue;
+    uint16_t uidKnownMask;
+
+    QGroupBox *createUIDReader();
+    void updateUIDDisplay();
+
 private slots:
     void selectFTDI();
     void selectVUSB();
@@ -70,6 +85,10 @@ private slots:
     void calibStraight(int);
     void calibSave();
     void calibStop();
+    void readUIDBit();
+    void recordUIDBit(int value);
+    void nextUIDBit();
+    void stopUIDScan();
 };
 
 #endif//KILOWINDOW_H
