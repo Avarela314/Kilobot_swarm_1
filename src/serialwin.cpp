@@ -1,6 +1,9 @@
 #include <QtGui>
 #include <QTextEdit>
 #include "serialwin.h"
+#include <QPushButton>
+#include <QHBoxLayout>
+#include <QVBoxLayout>
 
 SerialWindow::SerialWindow(QString title, QWidget *parent): QWidget(parent) {
     text_edit = new QTextEdit();

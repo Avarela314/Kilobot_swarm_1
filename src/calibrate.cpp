@@ -1,5 +1,10 @@
 #include <QtGui>
 #include "calibrate.h"
+#include <QPushButton>
+#include <QLabel>
+#include <QGridLayout>
+#include <QHBoxLayout>
+#include <QVBoxLayout>
 
 CalibWindow::CalibWindow(QString title, QWidget *parent): QWidget(parent) {
     QPushButton *save_button = new QPushButton("&Save");

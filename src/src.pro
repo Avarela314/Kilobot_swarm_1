@@ -1,4 +1,5 @@
 TEMPLATE = app
+QT += widgets
 TARGET = kilogui
 LIBS += -lftdi -lusb
 

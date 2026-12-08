@@ -6,6 +6,14 @@
 #include <ftdi.h>
 #include "kilowindow.h"
 #include "packet.h"
+#include <QPushButton>
+#include <QGroupBox>
+#include <QRadioButton>
+#include <QLabel>
+#include <QMessageBox>
+#include <QGridLayout>
+#include <QHBoxLayout>
+#include <QVBoxLayout>
 
 typedef struct {
     const char *name;
